@@ -15,12 +15,9 @@ public class BuildScript : MonoBehaviour
             BuildAndroid();
 
             BuildWebGL();
-
-            Debug.Log("Built successfully");
         }
         catch (Exception e)
         {
-            Debug.LogError($"Error: {e.Message}");
             throw;
         }
     }
@@ -28,8 +25,6 @@ public class BuildScript : MonoBehaviour
     [MenuItem("Build/Windows")]
     public static void BuildWindows()
     {
-        Debug.Log("Building for Windows...");
-
         string[] scenePaths = GetEnabledScenePaths();
 
         BuildPlayerOptions options = new BuildPlayerOptions
@@ -41,14 +36,11 @@ public class BuildScript : MonoBehaviour
         };
 
         BuildPipeline.BuildPlayer(options);
-        Debug.Log($"Building for Windows completed: {options.locationPathName}");
     }
 
     [MenuItem("Build/Android")]
     public static void BuildAndroid()
     {
-        Debug.Log("Building for Android...");
-
         string[] scenePaths = GetEnabledScenePaths();
 
         BuildPlayerOptions options = new BuildPlayerOptions
@@ -65,8 +57,6 @@ public class BuildScript : MonoBehaviour
     [MenuItem("Build/WebGL")]
     public static void BuildWebGL()
     {
-        Debug.Log("Building for WebGL...");
-
         string[] scenePaths = GetEnabledScenePaths();
 
         BuildPlayerOptions options = new BuildPlayerOptions
@@ -78,7 +68,6 @@ public class BuildScript : MonoBehaviour
         };
 
         BuildPipeline.BuildPlayer(options);
-        Debug.Log($"Building for WebGL completed: {options.locationPathName}");
     }
     private static string[] GetEnabledScenePaths()
     {
